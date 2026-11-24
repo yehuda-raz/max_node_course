@@ -4,15 +4,6 @@ const path = require("path");
 const rootDir = require("../util/path");
 const p = path.join(rootDir, "data", "cart.json");
 
-const getCartFromFile = (cb) => {
-  fs.readFile(p, (error, fileContent) => {
-    if (error) {
-      return cb([]);
-    }
-    cb(JSON.parse(fileContent));
-  });
-};
-
 module.exports = class Cart {
   static addProducts(id, productPrice) {
     //Fetch the pre product
