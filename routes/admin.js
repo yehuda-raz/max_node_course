@@ -3,13 +3,15 @@ const path = require("path");
 
 const router = express.Router();
 
-const productController = require("../controllers/products");
+const adminController = require("../controllers/admin");
 
 // const products = [];
 
-router.get("/add-product", productController.getAddProduct);
+router.get("/add-product", adminController.getAddProduct);
 
-router.post("/add-product", productController.postAddProduct);
+router.get("/products", adminController.getAddProducts);
+
+router.post("/add-product", adminController.postAddProduct);
 
 module.exports = router;
 // module.exports.products = products;
