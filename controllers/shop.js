@@ -28,7 +28,7 @@ exports.getProducts = (req, res, next) => {
 
 exports.getProduct = (req, res, next) => {
   const productId = req.params.productId;
-  console.log(productId);
+  //  console.log(productId);
   // res.redirect("/");
   Product.findById(productId, (product) => {
     res.render("shop/product-detail", {
@@ -56,6 +56,11 @@ exports.getCart = (req, res, next) => {
   });
 };
 
+exports.postCart = (req, res, next) => {
+  const prodId = req.body.productId;
+  console.log(prodId);
+  res.redirect("/");
+};
 exports.getOrders = (req, res, next) => {
   res.render("shop/orders", {
     pageTitle: "your orders",
