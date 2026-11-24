@@ -14,8 +14,11 @@ const getAddProductsFile = (cb) => {
 };
 
 module.exports = class Product {
-  constructor(t) {
-    this.title = t;
+  constructor(tit, imageUrl, description, price) {
+    this.title = tit;
+    this.imageUrl = imageUrl;
+    this.description = description;
+    this.price = price;
   }
 
   save() {
