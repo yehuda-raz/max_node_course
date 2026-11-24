@@ -4,7 +4,7 @@ const path = require("path");
 const rootDir = require("../util/path");
 const p = path.join(rootDir, "data", "products.json");
 
-const getAddProductsFile = (cb) => {
+const getProductsFromFile = (cb) => {
   fs.readFile(p, (error, fileContent) => {
     if (error) {
       return cb([]);
@@ -22,37 +22,24 @@ module.exports = class Product {
   }
 
   save() {
-    getAddProductsFile((products) => {
+    this.id = Math.random().toString();
+    getProductsFromFile((products) => {
       products.push(this);
       fs.writeFile(p, JSON.stringify(products), (err) => {
         console.log(err);
       });
     });
-
-    // const p = path.join(rootDir, "data", "products.json");
-    // fs.readFile(p, (error, fileContent) => {
-    //   let products = [];
-
-    //   if (!error) {
-    //     products = JSON.parse(fileContent);
-    //   }
-
-    //   products.push(this);
-    //   fs.writeFile(p, JSON.stringify(products), (err) => {
-    //     console.log(err);
-    //   });
-    // });
   }
 
   static fetchAll(cb) {
     const p = path.join(rootDir, "data", "products.json");
-    fs.readFile(p, (error, fileContent) => {
-      if (!error) {
-        return [];
-      }
-      return JSON.parse(fileContent);
-    });
+    getProductsFromFile(cb);
+  }
 
-    getAddProductsFile(cb);
+  static findById(id, cb) {
+    getProductsFromFile((products) => {
+      const product = products.find(({ id: pid }) => pid === id);
+      cb(product);
+    });
   }
 };
