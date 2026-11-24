@@ -14,7 +14,7 @@ const getProductsFromFile = (cb) => {
 };
 
 module.exports = class Product {
-  constructor(tit, imageUrl, description, price) {
+  constructor(tit, imageUrl, price, description) {
     this.title = tit;
     this.imageUrl = imageUrl;
     this.description = description;
