@@ -49,4 +49,29 @@ module.exports = class Cart {
     //   });
     // });
   }
+
+  static deleteProduct(id, price, cb) {
+    fs.readFile(p, (err, fileContent) => {
+      if (err) {
+        return;
+      }
+      const cart = JSON.parse(fileContent);
+      const updateCart = { ...cart };
+
+      const existingProductIndex = cart.products.findIndex(
+        (prod) => prod.id === id,
+      );
+      const existingProduct = cart.products[existingProductIndex];
+
+      if (existingProduct) {
+        updateCart.totalPrice =
+          +cart.totalPrice - +existingProduct.qty * +price;
+        updateCart.products.splice(existingProductIndex, 1);
+
+        fs.writeFile(p, JSON.stringify(updateCart), (err) => {
+          cb();
+        });
+      }
+    });
+  }
 };

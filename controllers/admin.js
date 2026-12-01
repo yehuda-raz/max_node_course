@@ -1,24 +1,39 @@
 const Product = require("../models/product");
 
 exports.getAddProduct = (req, res, next) => {
-  //Option 1  res.sendFile(path.join(__dirname, "../", "views", "add-product.html"));
-  //Option 2 res.sendFile(path.join(rootDir, "views", "add-product.html"));
-
-  res.render("admin/add-product", {
+  res.render("admin/edit-product", {
     pageTitle: "Add Product",
     path: "/admin/add-product",
-    formsCSS: true,
-    productCSS: true,
-    activeAddProduct: true,
+    editing: false,
   });
 };
 
 exports.postAddProduct = (req, res, next) => {
   const { title, imageUrl, price, description } = req.body;
   //console.log(req.body);
-  const product = new Product(title, imageUrl, price, description);
+  const product = new Product(null, title, imageUrl, price, description);
   product.save();
   res.redirect("/");
+};
+
+exports.getEditProduct = (req, res, next) => {
+  const editMode = req.query.edit;
+  if (!editMode) {
+    return res.redirect("/");
+  }
+
+  const productId = req.params.productId;
+  Product.findById(productId, (product) => {
+    if (!product) {
+      return res.redirect("/");
+    }
+    res.render("admin/edit-product", {
+      pageTitle: "Add Product",
+      // path: "/admin/add-product",
+      editing: editMode,
+      product: product,
+    });
+  });
 };
 
 exports.getAddProducts = (req, res, next) => {
@@ -28,5 +43,19 @@ exports.getAddProducts = (req, res, next) => {
       pageTitle: "Admin products",
       path: "Admin products",
     });
+  });
+};
+
+exports.postEditProduct = (req, res, next) => {
+  const { productId, title, imageUrl, price, description } = req.body;
+  const product = new Product(productId, title, imageUrl, price, description);
+  product.save();
+  return res.redirect("/admin/add-product");
+};
+
+exports.postDeleteProduct = (req, res, next) => {
+  const productId = req.body.productId;
+  Product.deleteByID(productId, () => {
+    return res.redirect("/admin/products");
   });
 };
