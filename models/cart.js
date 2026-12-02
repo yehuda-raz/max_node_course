@@ -2,6 +2,7 @@ const fs = require("fs");
 const path = require("path");
 
 const rootDir = require("../util/path");
+const { getAddProducts } = require("../controllers/admin");
 const p = path.join(rootDir, "data", "cart.json");
 
 module.exports = class Cart {
@@ -58,20 +59,77 @@ module.exports = class Cart {
       const cart = JSON.parse(fileContent);
       const updateCart = { ...cart };
 
-      const existingProductIndex = cart.products.findIndex(
-        (prod) => prod.id === id,
-      );
-      const existingProduct = cart.products[existingProductIndex];
+      // ההצעה של מקס
+      if (1) {
+        const product = updateCart.products.find((prod) => prod.id === id);
+        if (!product) {
+          return cb();
+        }
+        const productQty = product.qty;
 
-      if (existingProduct) {
-        updateCart.totalPrice =
-          +cart.totalPrice - +existingProduct.qty * +price;
-        updateCart.products.splice(existingProductIndex, 1);
+        updateCart.products = updateCart.products.filter(
+          (prod) => prod.id !== id,
+        );
+        updateCart.totalPrice = updateCart.totalPrice - price * productQty;
 
         fs.writeFile(p, JSON.stringify(updateCart), (err) => {
-          cb();
+          return cb();
         });
       }
+
+      // ההצעה שלי
+      if (0) {
+        const existingProductIndex = cart.products.findIndex(
+          (prod) => prod.id === id,
+        );
+        const existingProduct = cart.products[existingProductIndex];
+
+        if (existingProduct) {
+          updateCart.totalPrice =
+            +cart.totalPrice - +existingProduct.qty * +price;
+          updateCart.products.splice(existingProductIndex, 1);
+
+          fs.writeFile(p, JSON.stringify(updateCart), (err) => {
+            cb();
+          });
+        }
+      }
+    });
+  }
+
+  // static getProducts(cb) {
+  //   fs.readFile(p, (err, fileContent) => {
+  //     if (err) {
+  //       return;
+  //     }
+  //     const cart = JSON.parse(fileContent);
+
+  //     const productsData = [];
+
+  //     const { products: cartProducts } = cart;
+  //     if (cartProducts) {
+  //       const productFile = path.join(rootDir, "data", "products.json");
+  //       fs.readFile(productFile, (err, pfileContent) => {
+  //         const productsData = JSON.parse(pfileContent);
+
+  //         const idSet = new Set(cartProducts.map((item) => item.id));
+  //         const filteredItems = productsData.filter((item) =>
+  //           idSet.has(item.id),
+  //         );
+  //         cb(filteredItems);
+  //       });
+  //     } else {
+  //       cb([]);
+  //     }
+  //   });
+  // }
+
+  static getCart(cb) {
+    fs.readFile(p, (err, fileContent) => {
+      if (err) {
+        cb(null);
+      }
+      cb(JSON.parse(fileContent));
     });
   }
 };

@@ -50,7 +50,7 @@ module.exports = class Product {
       const newProducts = products.filter(({ id: pid }) => pid !== id);
       fs.writeFile(p, JSON.stringify(newProducts), (err) => {
         if (!err) {
-          Cart.deleteProduct( id,price, (id) => {
+          Cart.deleteProduct(id, price, () => {
             cb();
           });
         }
