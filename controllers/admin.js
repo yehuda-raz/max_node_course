@@ -12,8 +12,9 @@ exports.postAddProduct = (req, res, next) => {
   const { title, imageUrl, price, description } = req.body;
   //console.log(req.body);
   const product = new Product(null, title, imageUrl, price, description);
-  product.save();
-  res.redirect("/");
+  product.save().then(() => {
+    res.redirect("/");
+  });
 };
 
 exports.getEditProduct = (req, res, next) => {
